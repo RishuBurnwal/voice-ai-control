@@ -1,0 +1,52 @@
+# Secrets and local state — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+
+# Runtime data
+data/
+logs/
+*.log
+.runtime/
+.local-test/
+tmp/
+qa-artifacts/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / build output
+node_modules/
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.nitro/
+.tanstack/
+.cache/
+coverage/
+*.local
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

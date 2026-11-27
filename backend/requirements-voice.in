@@ -1,0 +1,2 @@
+-r requirements.in
+pipecat-ai[deepgram,openai,silero,webrtc,runner,livekit]==1.12.0
