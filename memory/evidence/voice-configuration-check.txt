@@ -1,0 +1,2 @@
+UNVERIFIED: missing LLM_PRIMARY_PROFILE (select a model in dashboard Settings)
+Exit code: 2

@@ -21,6 +21,11 @@ services:
       dockerfile: backend/Dockerfile
     restart: unless-stopped
     env_file: .env
+    # .env points DATABASE_URL at a local PostgreSQL for running the API outside Compose.
+    # Inside the network that address is the container itself, so the db service is named
+    # explicitly here; `environment` wins over `env_file`.
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ivr}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-ivr}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

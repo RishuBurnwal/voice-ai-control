@@ -64,7 +64,7 @@ function Overview() {
         {notConfigured ? (
           <EmptyState
             title="No telephony provider connected yet"
-            description="Connect Twilio, Plivo, Exotel or Vonage so the AI agent can start answering calls."
+            description="Connect your VoIP.ms number so this dashboard can report on its calls. Nothing is dialled from here."
             action={
               <Button asChild>
                 <Link to="/setup">Set up a provider</Link>
@@ -81,9 +81,9 @@ function Overview() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Stat
-              label="Calls last 24 hours"
+              label="Recent calls (24 hours)"
               value={String(today)}
-              hint={`${week} in the last 7 days`}
+              hint={`${week} in 7 days, from the latest page`}
               icon={PhoneCall}
               loading={callsQuery.isPending}
             />
@@ -202,7 +202,7 @@ function Stat({
 }) {
   return (
     <Card>
-      <CardContent className="space-y-1">
+      <CardContent className="space-y-1 pt-6">
         <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
           <Icon className="size-4" aria-hidden />
           {label}

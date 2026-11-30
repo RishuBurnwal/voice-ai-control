@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-21",
+  "target_last_four": "8036",
+  "recording_enabled": true,
+  "livekit_credentials_present": false,
+  "outbound_trunk_configured": false,
+  "livekit_status": {
+    "http_status": 200,
+    "body": {
+      "configured": true,
+      "mode": "local",
+      "room_service": "healthy",
+      "active_rooms": 0,
+      "outbound_trunk_configured": false,
+      "pstn_verified": false
+    }
+  },
+  "outbound_request": {
+    "http_status": 409,
+    "body": {
+      "detail": "Local LiveKit supports browser rooms; PSTN needs LiveKit Cloud or a deployed SIP bridge and carrier trunk"
+    }
+  },
+  "carrier_call_established": false
+}

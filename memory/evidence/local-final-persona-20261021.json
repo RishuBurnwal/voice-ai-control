@@ -1,0 +1,10 @@
+{
+  "result": "FAIL",
+  "transport": "localhost LiveKit",
+  "input": "synthetic microphone plus typed persona question",
+  "active_status": "active",
+  "active_user_transcript": true,
+  "active_audio_bytes": 963644,
+  "error_class": "Error",
+  "error_summary": "expect(received).toMatch(expected)\n\nExpected pattern: /Avatar/i\nReceived string:  \"This local voice session cannot connect a human. Please contact the business directly.\"\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate"
+}

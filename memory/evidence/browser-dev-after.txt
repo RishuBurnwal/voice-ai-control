@@ -1,0 +1,20 @@
+[WebServer] (node:22404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 
+[WebServer]   VITE v8.1.5  ready in 2086 ms
+[WebServer] 
+[WebServer]   ➜  Local:   http://127.0.0.1:4173/
+[WebServer] 3:59:19 am [vite] (ssr) connected.
+
+Running 6 tests using 1 worker
+
+(node:20256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\smoke.spec.ts:4:3 › smoke overview (6.7s)
+  ok 2 [chromium] › tests\e2e\smoke.spec.ts:4:3 › smoke calls (2.2s)
+  ok 3 [chromium] › tests\e2e\smoke.spec.ts:4:3 › smoke transcript (1.8s)
+  ok 4 [chromium] › tests\e2e\smoke.spec.ts:4:3 › smoke appointments (1.9s)
+  ok 5 [chromium] › tests\e2e\smoke.spec.ts:4:3 › smoke setup (1.7s)
+  ok 6 [chromium] › tests\e2e\smoke.spec.ts:4:3 › smoke settings (1.8s)
+
+  6 passed (57.3s)

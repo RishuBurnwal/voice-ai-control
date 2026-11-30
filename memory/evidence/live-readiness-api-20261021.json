@@ -1,0 +1,48 @@
+{
+  "/health": {
+    "status": 200
+  },
+  "/readyz": {
+    "status": 200
+  },
+  "/api/phone/connection": {
+    "status": 200
+  },
+  "/api/livekit/status": {
+    "status": 200,
+    "details": {
+      "configured": true,
+      "mode": "local",
+      "room_service": "healthy",
+      "active_rooms": 0,
+      "outbound_trunk_configured": false,
+      "pstn_verified": false
+    }
+  },
+  "/api/calls": {
+    "status": 200
+  },
+  "/api/appointments": {
+    "status": 200
+  },
+  "/api/sessions": {
+    "status": 200
+  },
+  "/api/sessions/status": {
+    "status": 200
+  },
+  "/api/soul": {
+    "status": 200
+  },
+  "unauthorized /api/calls": {
+    "status": 401
+  },
+  "unauthorized /api/soul": {
+    "status": 401
+  },
+  "unauthorized /api/sessions": {
+    "status": 401
+  },
+  "public_base_url_configured": false,
+  "sip_trunk_configured": false
+}

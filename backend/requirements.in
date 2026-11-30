@@ -2,4 +2,10 @@ fastapi>=0.115,<1
 uvicorn[standard]>=0.34,<1
 psycopg[binary,pool]>=3.2,<4
 pydantic-settings>=2.7,<3
-twilio>=9,<10
+# RingCentral's REST client. Listed explicitly because it is the provider client this app
+# actually calls, not something pulled in on another package's behalf.
+requests>=2.32,<3
+
+sqlalchemy>=2.0,<2.1
+alembic>=1.15,<2
+pypdf==6.21.1

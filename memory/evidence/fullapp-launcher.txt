@@ -1,0 +1,58 @@
+Building the dashboard...
+Preparing native local LiveKit...
+
+Dashboard: http://localhost:3014
+Phone: http://localhost:3014/phone
+API phone: http://127.0.0.1:8014/phone
+API docs: http://localhost:8014/docs
+Running locally. Keep this terminal open; Ctrl+C stops services and preserves data.
+AI Persona controls new calls; Phone test needs a configured primary model and Deepgram key.
+Shutdown requested; stopping owned services.
+
+Restart after generic persona intent fix
+Building the dashboard...
+Preparing native local LiveKit...
+
+Dashboard: http://localhost:3014
+Phone: http://localhost:3014/phone
+API phone: http://127.0.0.1:8014/phone
+API docs: http://localhost:8014/docs
+Running locally. Keep this terminal open; Ctrl+C stops services and preserves data.
+AI Persona controls new calls; Phone test needs a configured primary model and Deepgram key.
+Shutdown requested; stopping owned services.
+
+Final company context and voice profile verification run
+Building the dashboard...
+Preparing native local LiveKit...
+
+Dashboard: http://localhost:3014
+Phone: http://localhost:3014/phone
+API phone: http://127.0.0.1:8014/phone
+API docs: http://localhost:8014/docs
+Running locally. Keep this terminal open; Ctrl+C stops services and preserves data.
+AI Persona controls new calls; Phone test needs a configured primary model and Deepgram key.
+Shutdown requested; stopping owned services.
+
+Strict final audio-answer verification run
+Building the dashboard...
+Preparing native local LiveKit...
+
+Dashboard: http://localhost:3014
+Phone: http://localhost:3014/phone
+API phone: http://127.0.0.1:8014/phone
+API docs: http://localhost:8014/docs
+Running locally. Keep this terminal open; Ctrl+C stops services and preserves data.
+AI Persona controls new calls; Phone test needs a configured primary model and Deepgram key.
+Shutdown requested; stopping owned services.
+
+Final transcript-aware turn strategy verification
+Building the dashboard...
+Preparing native local LiveKit...
+
+Dashboard: http://localhost:3014
+Phone: http://localhost:3014/phone
+API phone: http://127.0.0.1:8014/phone
+API docs: http://localhost:8014/docs
+Running locally. Keep this terminal open; Ctrl+C stops services and preserves data.
+AI Persona controls new calls; Phone test needs a configured primary model and Deepgram key.
+Shutdown requested; stopping owned services.

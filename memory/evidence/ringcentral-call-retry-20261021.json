@@ -1,0 +1,26 @@
+{
+  "target_last_four": "8036",
+  "calling_features": [
+    {
+      "featureName": "InternationalCalling",
+      "enabled": false,
+      "reason": "AccountLimitation"
+    },
+    {
+      "featureName": "VoipCalling",
+      "enabled": true
+    }
+  ],
+  "attempts": [
+    {
+      "start_time": "2026-10-21T14:46:11.282Z",
+      "result": "Not Allowed",
+      "duration": 0
+    },
+    {
+      "start_time": "2026-10-21T14:43:46.165Z",
+      "result": "Not Allowed",
+      "duration": 0
+    }
+  ]
+}

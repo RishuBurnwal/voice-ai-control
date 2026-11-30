@@ -1,0 +1,204 @@
+{
+  "node_count": 2349,
+  "unverified_node_count": 0,
+  "raw_edge_count": 4806,
+  "non_object_edges": 0,
+  "missing_endpoint_edges": 0,
+  "dangling_endpoint_edges": 283,
+  "external_reference_edges": 3,
+  "self_loop_edges": 4,
+  "valid_candidate_edges": 4520,
+  "exact_duplicate_edges": 34,
+  "directed_unique_endpoint_pairs": 4343,
+  "directed_same_endpoint_collapsed_edges": 177,
+  "undirected_unique_endpoint_pairs": 4337,
+  "undirected_same_endpoint_collapsed_edges": 183,
+  "same_endpoint_group_count": 176,
+  "relation_variant_groups": 122,
+  "source_file_variant_groups": 0,
+  "source_location_variant_groups": 6,
+  "context_variant_groups": 17,
+  "post_build_graph_type": "Graph",
+  "post_build_node_count": 2380,
+  "post_build_edge_count": 4582,
+  "post_build_error": "",
+  "producer_suppression": {
+    "path": "C:\\Users\\rishu\\AppData\\Roaming\\uv\\tools\\graphifyy\\Lib\\site-packages\\graphify\\extract.py",
+    "total_sites": 12,
+    "sites": [
+      {
+        "line": 1646,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2179,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2181,
+        "name": "seen_doc_refs",
+        "tuple_arity": 0,
+        "sample": "seen_doc_refs: set[str] = set()"
+      },
+      {
+        "line": 2551,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2698,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n.get(\"id\") for n in nodes}"
+      },
+      {
+        "line": 3424,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 3593,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 5669,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 5777,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 5856,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 6371,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 6372,
+        "name": "seen_edges",
+        "tuple_arity": 4,
+        "sample": "seen_edges: set[tuple[str, str, str, str | None]] = set()"
+      }
+    ],
+    "error": ""
+  },
+  "examples": [
+    {
+      "source": "backend_main_create_app",
+      "target": "backend_config_settings",
+      "edge_count": 3,
+      "relations": [
+        "calls",
+        "references",
+        "uses"
+      ],
+      "source_files": [
+        "backend/main.py"
+      ],
+      "source_locations": [
+        "L30",
+        "L32"
+      ],
+      "contexts": [
+        "",
+        "call",
+        "parameter_type"
+      ]
+    },
+    {
+      "source": "backend_business_api",
+      "target": "backend_soul_store",
+      "edge_count": 2,
+      "relations": [
+        "imports_from"
+      ],
+      "source_files": [
+        "backend/business_api.py"
+      ],
+      "source_locations": [
+        "L18",
+        "L21"
+      ],
+      "contexts": [
+        "import",
+        "submodule_import"
+      ]
+    },
+    {
+      "source": "backend_business_api_require_admin",
+      "target": "backend_config_settings",
+      "edge_count": 2,
+      "relations": [
+        "references",
+        "uses"
+      ],
+      "source_files": [
+        "backend/business_api.py"
+      ],
+      "source_locations": [
+        "L27"
+      ],
+      "contexts": [
+        "",
+        "parameter_type"
+      ]
+    },
+    {
+      "source": "backend_business_api_matches_admin_token",
+      "target": "backend_config_settings",
+      "edge_count": 2,
+      "relations": [
+        "references",
+        "uses"
+      ],
+      "source_files": [
+        "backend/business_api.py"
+      ],
+      "source_locations": [
+        "L36"
+      ],
+      "contexts": [
+        "",
+        "parameter_type"
+      ]
+    },
+    {
+      "source": "backend_business_api_require_capability",
+      "target": "backend_config_settings",
+      "edge_count": 2,
+      "relations": [
+        "references",
+        "uses"
+      ],
+      "source_files": [
+        "backend/business_api.py"
+      ],
+      "source_locations": [
+        "L58"
+      ],
+      "contexts": [
+        "",
+        "parameter_type"
+      ]
+    }
+  ]
+}

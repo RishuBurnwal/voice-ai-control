@@ -17,6 +17,7 @@ export default tseslint.config(
       "test-results/**",
       "playwright-report/**",
       "qa-artifacts/**",
+      "tmp/**",
       ".pytest_cache/**",
       "data/**",
     ],
@@ -51,4 +52,9 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  {
+    rules: {
+      "prettier/prettier": ["error", { printWidth: 100 }],
+    },
+  },
 );

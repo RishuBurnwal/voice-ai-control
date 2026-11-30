@@ -1,0 +1,16 @@
+{
+  "provision": "PASS",
+  "wss_profiles": 1,
+  "sip_fields": [
+    "authorizationId",
+    "authorizationTypes",
+    "domain",
+    "outboundProxy",
+    "outboundProxyBackup",
+    "password",
+    "stunServers",
+    "transport",
+    "username"
+  ],
+  "device_type": "WebPhone"
+}

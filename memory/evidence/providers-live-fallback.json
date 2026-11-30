@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "primary": "Groq deliberately invalid model",
+  "fallback": "Gemini real inference",
+  "requests": [
+    {
+      "profile": "Groq live",
+      "result": "FAILED"
+    },
+    {
+      "profile": "Gemini live",
+      "result": "PASS",
+      "seconds": 1.25
+    }
+  ]
+}

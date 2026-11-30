@@ -1,0 +1,119 @@
+project: voice-agent-rebuild
+branch: rebuild/voice-agent
+status_values: [todo, in_progress, verifying, done, blocked, unverified]
+evidence_root: memory/evidence
+# Existing root PROGRESS.md and DECISIONS.md remain authoritative.
+phases:
+  - id: P0-preflight
+    status: verifying
+    gate: [supported Python, locked dependencies, native tools inventoried, snapshot]
+    evidence: memory/evidence/baseline-tests.txt
+  - id: P1-audit
+    status: done
+    depends_on: [P0-preflight]
+    deliverables: [Docs/LEGACY_AUDIT.md, Docs/KEEP_VS_REPLACE.md]
+    gate: [feature inventory, UI contracts, data preservation plan]
+  - id: P2-design
+    status: done
+    depends_on: [P1-audit]
+    deliverables: [Docs/ARCHITECTURE.md, Docs/STACK.md]
+    gate: [native storage design, Dograh spike, compatibility plan]
+  - id: P3-foundation
+    status: done
+    depends_on: [P2-design]
+    gate: [SQLite, migrations, native launcher, presence checks, real HTTP CRUD, regression]
+    evidence: memory/evidence/native-foundation-manual.txt
+  - id: P4.1-provider-health
+    status: verifying
+    depends_on: [P3-foundation]
+    gate: [bounded provider probes, health and readiness distinguish configuration]
+    evidence: memory/evidence/provider-health-live.txt
+    remaining: external account/carrier verification; local LiveKit, Gemini/Groq and Deepgram probes verified
+  - id: P4.1-model-profiles
+    status: done
+    gate: [private profile persistence, explicit protocols, primary and fallback, browser CRUD and probes]
+    evidence: memory/evidence/browser-production-final.txt
+    limitation: all protocols tested with emulators; real Chat Completions verified for Gemini/Groq; other live protocols unverified
+  - id: P4.2-local-voice-loop
+    status: done
+    depends_on: [P4.1-provider-health]
+    gate: [Pipecat STT LLM TTS real audio roundtrip, latency]
+    evidence: memory/evidence/local-voice-live.json
+    browser_evidence: memory/evidence/local-voice-live-browser.json
+    limitation: synthetic microphone input with real STT/cloud LLM/TTS; no PSTN or load guarantee
+  - id: P4.3-failover
+    status: todo
+    depends_on: [P4.2-local-voice-loop]
+    gate: [outage injection, cooldown, automatic recovery, unsupported language degraded mode]
+  - id: P4.4-livekit
+    status: done
+    # Direct user instruction reordered LiveKit before offline failover.
+    depends_on: [P4.2-local-voice-loop]
+    gate: [real room, browser audio]
+    evidence: memory/evidence/livekit-fullapp-browser.json
+    limitation: native local room verified; external carrier call unverified
+  - id: P4.5-inbound
+    status: verifying
+    implementation: trunk and dispatch SDK endpoints plus prefixed-room voice monitor
+    remaining: external carrier inbound call
+    depends_on: [P4.4-livekit]
+    gate: [trunk and dispatch, inbound verified-number call]
+  - id: P4.6-outbound
+    status: verifying
+    implementation: explicit-consent allowlisted single dial and hangup SDK endpoints
+    remaining: real carrier call and full campaign safeguards
+    depends_on: [P4.5-inbound]
+    gate: [DNC and calling hours, verified caller ID, bounded campaigns, real call]
+  - id: P4.7-live-state
+    status: todo
+    depends_on: [P4.6-outbound]
+    gate: [persisted transitions, transcript stream, UI compatibility]
+  - id: P4.8-recording
+    status: verifying
+    implementation: local browser/LiveKit pipeline WAV and transcript archive with spoken disclosure and authenticated playback
+    evidence: memory/evidence/demo-recording-artifacts.json
+    remaining: external PSTN capture, egress, checksum and retention gate
+    depends_on: [P4.7-live-state]
+    gate: [consent, playable egress, checksum, retention]
+  - id: P4.9-post-call
+    status: todo
+    depends_on: [P4.8-recording]
+    gate: [timestamped transcript exports, validated extraction, delivery]
+  - id: P4.10-supervisor
+    status: todo
+    depends_on: [P4.9-post-call]
+    gate: [listen, whisper, barge, warm and cold transfer, context]
+  - id: P4.11-scheduling
+    status: todo
+    depends_on: [P4.10-supervisor]
+    gate: [conflict, timezone, reschedule, cancel, ICS fallback]
+  - id: P4.12-ringcentral
+    status: todo
+    depends_on: [P4.11-scheduling]
+    gate: [archive regression, account-scoped integration, no SIP-trunk claim]
+  - id: P4.13-dograh
+    status: todo
+    depends_on: [P4.12-ringcentral]
+    gate: [data-defined workflow, documented mode]
+  - id: P4.14-parity
+    status: todo
+    depends_on: [P4.13-dograh]
+    gate: [every legacy inventory row verified]
+  - id: P4.15-hardening
+    status: todo
+    depends_on: [P4.14-parity]
+    gate: [auth, signatures, timeouts, redacted logs, bounded requests]
+  - id: P5-retire-legacy
+    status: todo
+    depends_on: [P4.15-hardening]
+    gate: [backup, parity proof, regression after removal]
+  - id: P6-final
+    status: todo
+    depends_on: [P5-retire-legacy]
+    gate: [regression, load smoke, measured latency and capacity, honest final report]
+
+  - id: user-phone-persona
+    status: done
+    gate: [integrated main startup, number-free browser call, saved persona, document and memory answers]
+    evidence: memory/evidence/fullapp-browser.json
+    livekit_evidence: memory/evidence/livekit-fullapp-browser.json

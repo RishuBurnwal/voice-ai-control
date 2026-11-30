@@ -85,7 +85,7 @@
   --accent-foreground: oklch(0.3 0.05 235);
   --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(0.99 0.005 240);
-  --success: oklch(0.58 0.12 158);
+  --success: oklch(0.5 0.12 158);
   --success-foreground: oklch(0.99 0.005 240);
   --warning: oklch(0.72 0.14 75);
   --warning-foreground: oklch(0.25 0.03 75);
@@ -106,7 +106,6 @@
   --sidebar-border: oklch(0.32 0.03 250);
   --sidebar-ring: oklch(0.6 0.11 225);
 }
-
 
 .dark {
   --background: oklch(0.129 0.042 264.695);

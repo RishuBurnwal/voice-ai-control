@@ -1,0 +1,23 @@
+{
+  "reply_audio_bytes": 426242,
+  "speech_end_to_first_audio_seconds": 0.984,
+  "result": "PASS",
+  "stt": "REAL_DEEPGRAM_STREAM",
+  "llm": "REAL_CLOUD_GROQ_WITH_GEMINI_FALLBACK",
+  "tts": "REAL_DEEPGRAM_STREAM",
+  "model_requests": [
+    {
+      "profile": "Groq live",
+      "result": "PASS",
+      "seconds": 0.266
+    },
+    {
+      "profile": "Groq live",
+      "result": "PASS",
+      "seconds": 0.329
+    }
+  ],
+  "audio": "memory\\evidence\\local-voice-live-reply.wav",
+  "browser_transport": "UNVERIFIED",
+  "pstn": "UNVERIFIED"
+}

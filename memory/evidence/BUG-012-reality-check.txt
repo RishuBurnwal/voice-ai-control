@@ -1,0 +1,2 @@
+{'implemented': False, 'configured': False, 'missing': ['OPENAI_API_KEY', 'LLM_MODEL'], 'state': 'BLOCKED-ON-CREDENTIAL'}
+A valid selected custom profile incorrectly reports missing legacy OPENAI_API_KEY and LLM_MODEL.

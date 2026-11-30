@@ -1,0 +1,57 @@
+{
+  "phone": {
+    "http_status": 200
+  },
+  "connection": {
+    "http_status": 200,
+    "data": {
+      "url": "http://127.0.0.1:7864/client/",
+      "number_required": false
+    }
+  },
+  "livekit": {
+    "http_status": 200,
+    "data": {
+      "configured": true,
+      "mode": "local",
+      "room_service": "healthy",
+      "active_rooms": 1,
+      "outbound_trunk_configured": false,
+      "pstn_verified": false
+    }
+  },
+  "readiness": {
+    "http_status": 200,
+    "data": {
+      "checks": {
+        "tts": {
+          "status": "healthy",
+          "probe": "synthetic_audio"
+        },
+        "stt": {
+          "status": "healthy",
+          "probe": "synthetic_audio"
+        },
+        "llm": {
+          "status": "healthy",
+          "profile_id": "a42ac3b396e341389abfded484a3e022",
+          "protocol": "openai_chat_completions",
+          "probe": "synthetic_inference"
+        },
+        "livekit": {
+          "status": "healthy",
+          "probe": "list_rooms"
+        },
+        "database": {
+          "status": "healthy"
+        }
+      },
+      "checked_at": "2026-10-18T00:12:15.378792+00:00",
+      "cache_seconds": 60,
+      "live_call_verified": false,
+      "scope": "provider_services_only",
+      "voice_pipeline_verified": false,
+      "ready": true
+    }
+  }
+}

@@ -5,7 +5,10 @@ from psycopg_pool import ConnectionPool
 from backend.config import Settings
 
 
-def create_pool(settings: Settings) -> ConnectionPool:
+def create_pool(settings: Settings):
+    if settings.database_url.get_secret_value().startswith("sqlite:///"):
+        from backend.sqlite_database import SQLitePool
+        return SQLitePool(settings)
     return ConnectionPool(
         conninfo=settings.database_url.get_secret_value(),
         open=False,

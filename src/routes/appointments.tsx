@@ -16,25 +16,25 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { downloadAppointmentsExport, fetchAppointments } from "@/lib/api";
+import { normalizePage, downloadAppointmentsExport, fetchAppointments } from "@/lib/api";
 
 type Search = { page: number; from?: string | undefined; to?: string | undefined };
 
 export const Route = createFileRoute("/appointments")({
   validateSearch: (search: Record<string, unknown>): Search => ({
-    page: Number(search["page"]) > 0 ? Number(search["page"]) : 1,
+    page: normalizePage(search["page"]),
     from: typeof search["from"] === "string" && search["from"] ? search["from"] : undefined,
     to: typeof search["to"] === "string" && search["to"] ? search["to"] : undefined,
   }),
   head: () => ({
     meta: [
-      { title: "Appointments — Voice IVR Admin" },
+      { title: "Appointments — AI Voice IVR Admin Dashboard" },
       {
         name: "description",
         content:
           "Appointments the AI voice agent extracted from calls, with Excel export and links to transcripts.",
       },
-      { property: "og:title", content: "Appointments — Voice IVR Admin" },
+      { property: "og:title", content: "Appointments — AI Voice IVR Admin Dashboard" },
       {
         property: "og:description",
         content: "Browse booked appointments and export them to Excel.",

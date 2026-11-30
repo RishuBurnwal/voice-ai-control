@@ -10,7 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentRouteImport } from './routes/agent'
 import { Route as AppointmentsRouteImport } from './routes/appointments'
+import { Route as CallRouteImport } from './routes/call'
+import { Route as LiveRouteImport } from './routes/live'
+import { Route as PhoneRouteImport } from './routes/phone'
+import { Route as SessionsRouteImport } from './routes/sessions'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SetupRouteImport } from './routes/setup'
 import { Route as CallsIndexRouteImport } from './routes/calls.index'
@@ -21,9 +26,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentRoute = AgentRouteImport.update({
+  id: '/agent',
+  path: '/agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppointmentsRoute = AppointmentsRouteImport.update({
   id: '/appointments',
   path: '/appointments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CallRoute = CallRouteImport.update({
+  id: '/call',
+  path: '/call',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveRoute = LiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhoneRoute = PhoneRouteImport.update({
+  id: '/phone',
+  path: '/phone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsRoute = SessionsRouteImport.update({
+  id: '/sessions',
+  path: '/sessions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -49,7 +79,12 @@ const CallsCallIdRoute = CallsCallIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agent': typeof AgentRoute
   '/appointments': typeof AppointmentsRoute
+  '/call': typeof CallRoute
+  '/live': typeof LiveRoute
+  '/phone': typeof PhoneRoute
+  '/sessions': typeof SessionsRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/calls/$callId': typeof CallsCallIdRoute
@@ -57,7 +92,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agent': typeof AgentRoute
   '/appointments': typeof AppointmentsRoute
+  '/call': typeof CallRoute
+  '/live': typeof LiveRoute
+  '/phone': typeof PhoneRoute
+  '/sessions': typeof SessionsRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/calls/$callId': typeof CallsCallIdRoute
@@ -66,7 +106,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agent': typeof AgentRoute
   '/appointments': typeof AppointmentsRoute
+  '/call': typeof CallRoute
+  '/live': typeof LiveRoute
+  '/phone': typeof PhoneRoute
+  '/sessions': typeof SessionsRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/calls/$callId': typeof CallsCallIdRoute
@@ -76,18 +121,38 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agent'
     | '/appointments'
+    | '/call'
+    | '/live'
+    | '/phone'
+    | '/sessions'
     | '/settings'
     | '/setup'
     | '/calls/$callId'
     | '/calls/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/appointments' | '/settings' | '/setup' | '/calls/$callId' | '/calls'
+    | '/'
+    | '/agent'
+    | '/appointments'
+    | '/call'
+    | '/live'
+    | '/phone'
+    | '/sessions'
+    | '/settings'
+    | '/setup'
+    | '/calls/$callId'
+    | '/calls'
   id:
     | '__root__'
     | '/'
+    | '/agent'
     | '/appointments'
+    | '/call'
+    | '/live'
+    | '/phone'
+    | '/sessions'
     | '/settings'
     | '/setup'
     | '/calls/$callId'
@@ -96,7 +161,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentRoute: typeof AgentRoute
   AppointmentsRoute: typeof AppointmentsRoute
+  CallRoute: typeof CallRoute
+  LiveRoute: typeof LiveRoute
+  PhoneRoute: typeof PhoneRoute
+  SessionsRoute: typeof SessionsRoute
   SettingsRoute: typeof SettingsRoute
   SetupRoute: typeof SetupRoute
   CallsCallIdRoute: typeof CallsCallIdRoute
@@ -112,11 +182,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agent': {
+      id: '/agent'
+      path: '/agent'
+      fullPath: '/agent'
+      preLoaderRoute: typeof AgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/appointments': {
       id: '/appointments'
       path: '/appointments'
       fullPath: '/appointments'
       preLoaderRoute: typeof AppointmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/call': {
+      id: '/call'
+      path: '/call'
+      fullPath: '/call'
+      preLoaderRoute: typeof CallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live': {
+      id: '/live'
+      path: '/live'
+      fullPath: '/live'
+      preLoaderRoute: typeof LiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/phone': {
+      id: '/phone'
+      path: '/phone'
+      fullPath: '/phone'
+      preLoaderRoute: typeof PhoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions': {
+      id: '/sessions'
+      path: '/sessions'
+      fullPath: '/sessions'
+      preLoaderRoute: typeof SessionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -152,7 +257,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentRoute: AgentRoute,
   AppointmentsRoute: AppointmentsRoute,
+  CallRoute: CallRoute,
+  LiveRoute: LiveRoute,
+  PhoneRoute: PhoneRoute,
+  SessionsRoute: SessionsRoute,
   SettingsRoute: SettingsRoute,
   SetupRoute: SetupRoute,
   CallsCallIdRoute: CallsCallIdRoute,

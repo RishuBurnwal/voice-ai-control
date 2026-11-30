@@ -14,3 +14,8 @@ appointments.xlsx
 **/__pycache__
 .pytest_cache
 *.log
+test-results
+playwright-report
+qa-artifacts
+.env-*.tmp
+tmp

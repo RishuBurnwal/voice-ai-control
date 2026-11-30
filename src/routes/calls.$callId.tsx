@@ -4,20 +4,23 @@ import { ArrowLeft } from "lucide-react";
 
 import { AppShell } from "@/components/AppShell";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/DataStates";
-import { outcomeBadge } from "@/routes/calls.index";
+import { DirectionIcon, KindIcon } from "@/components/CallHistoryIcons";
+import { OutcomeBadge } from "@/components/OutcomeBadge";
+import { SyncedCallPlayback } from "@/components/SyncedCallPlayback";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { fetchCall, formatDuration, speakerLabel } from "@/lib/api";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { fetchCall, formatDuration } from "@/lib/api";
 
 export const Route = createFileRoute("/calls/$callId")({
   head: () => ({
     meta: [
-      { title: "Call transcript — Voice IVR Admin" },
+      { title: "Call transcript — AI Voice IVR Admin Dashboard" },
       {
         name: "description",
         content: "Turn-by-turn transcript of a single AI voice call with speaker labels.",
       },
-      { property: "og:title", content: "Call transcript — Voice IVR Admin" },
+      { property: "og:title", content: "Call transcript — AI Voice IVR Admin Dashboard" },
       {
         property: "og:description",
         content: "Read the full conversation between caller, AI agent and human agent.",
@@ -26,12 +29,6 @@ export const Route = createFileRoute("/calls/$callId")({
   }),
   component: CallDetailPage,
 });
-
-const SPEAKER_STYLES: Record<string, string> = {
-  caller: "bg-secondary text-secondary-foreground",
-  ai: "bg-accent text-accent-foreground",
-  human_agent: "bg-warning/25 text-foreground",
-};
 
 function CallDetailPage() {
   const { callId } = Route.useParams();
@@ -60,10 +57,17 @@ function CallDetailPage() {
       ) : !call ? (
         <EmptyState title="Call not found" />
       ) : (
+        <TooltipProvider delayDuration={80}>
         <div className="space-y-6">
           <Card>
-            <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <CardContent className="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-5">
               <Meta label="Started">{new Date(call.started_at).toLocaleString()}</Meta>
+              <Meta label="Direction">
+                <DirectionIcon direction={call.direction} />
+              </Meta>
+              <Meta label="Status">
+                <KindIcon call={call} />
+              </Meta>
               <Meta label="From">
                 <span className="font-mono text-xs">{call.from_number}</span>
               </Meta>
@@ -74,42 +78,31 @@ function CallDetailPage() {
               <Meta label="Provider">
                 <span className="capitalize">{call.provider}</span>
               </Meta>
-              <Meta label="Outcome">{outcomeBadge(call.outcome)}</Meta>
+              <Meta label="Outcome">
+                <OutcomeBadge outcome={call.outcome} />
+              </Meta>
             </CardContent>
           </Card>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">Transcript</h2>
-            {call.transcript.length === 0 ? (
+            <h2 className="text-sm font-semibold tracking-tight text-foreground">Recording &amp; transcript</h2>
+            {call.transcript.length === 0 && !call.recording_available && !call.session_date ? (
               <EmptyState
                 title="No transcript available"
                 description="This call has no recorded turns — it may have been dropped before the agent spoke."
               />
             ) : (
-              <ol className="space-y-3">
-                {call.transcript.map((turn, i) => (
-                  <li key={i} className="rounded-lg border border-border bg-card p-4">
-                    <div className="mb-1.5 flex items-center gap-2">
-                      <span
-                        className={`rounded px-2 py-0.5 text-xs font-medium ${
-                          SPEAKER_STYLES[turn.speaker] ?? "bg-muted text-muted-foreground"
-                        }`}
-                      >
-                        {speakerLabel(turn.speaker)}
-                      </span>
-                      {turn.at ? (
-                        <span className="text-xs text-muted-foreground">
-                          {new Date(turn.at).toLocaleTimeString()}
-                        </span>
-                      ) : null}
-                    </div>
-                    <p className="text-sm text-foreground">{turn.text}</p>
-                  </li>
-                ))}
-              </ol>
+              <SyncedCallPlayback
+                sessionDate={call.session_date}
+                sessionCallId={call.session_call_id}
+                duration={call.duration}
+                startedAt={call.started_at}
+                transcript={call.transcript}
+              />
             )}
           </section>
         </div>
+        </TooltipProvider>
       )}
     </AppShell>
   );

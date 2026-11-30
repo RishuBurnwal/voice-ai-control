@@ -1,0 +1,18 @@
+{
+  "status": "ended",
+  "sample_rate": 16000,
+  "channels": 2,
+  "frames": 329224,
+  "user_track_non_silent": true,
+  "assistant_track_non_silent": true,
+  "user_turns": 2,
+  "assistant_turns": 3,
+  "recording_notice_in_transcript": true,
+  "deterministic_unavailable_routing_response": true,
+  "download_status": 200,
+  "media_type": "audio/wav",
+  "bytes": 1316940,
+  "wav_header": true,
+  "seek_status": 206,
+  "result": "PASS"
+}
