@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     voipms_sip_username: str = ""
     voipms_sip_password: SecretStr = SecretStr("")
     voipms_sip_server: str = "atlanta.voip.ms"
+    # Browsers register over WebSocket, which VoIP.ms serves from ws.voip.ms rather than
+    # from the per-city SIP POP that UDP/TLS clients use.
+    voipms_sip_websocket_host: str = "ws.voip.ms"
     voipms_sip_websocket_port: int = Field(default=8089, ge=1024, le=65535)
     voipms_timezone: str = ""
     voipms_international_calling: bool = True

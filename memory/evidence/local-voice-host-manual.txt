@@ -1,0 +1,4 @@
+PASS real voice host / HTTP 200; browser client served
+PASS real voice host /api/offer HTTP 403; cross-site rejected
+PASS real voice host / HTTP 400; untrusted host rejected
+PASS verified owned voice host process tree stopped; port 7861 closed

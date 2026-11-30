@@ -177,7 +177,7 @@ def test_register_hands_the_browser_a_wss_endpoint_and_not_the_api_password():
         response = client.post("/api/manual-phone/register")
     assert response.status_code == 200
     body = response.json()
-    assert body["sip_info"]["websocket"] == "wss://atlanta.voip.ms:8089/ws"
+    assert body["sip_info"]["websocket"] == "wss://ws.voip.ms:8089/ws"
     assert body["sip_info"]["username"] == "100001_agent"
     assert body["sip_info"]["caller_id"] == "+15550100123"
     assert "api-secret" not in response.text

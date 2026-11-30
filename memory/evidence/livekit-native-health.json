@@ -1,0 +1,9 @@
+{
+  "http_status": 200,
+  "configured": true,
+  "mode": "local",
+  "room_service": "healthy",
+  "active_rooms": 0,
+  "outbound_trunk_configured": false,
+  "pstn_verified": false
+}

@@ -1,0 +1,13 @@
+{
+  "download_status": 200,
+  "mime": "audio/wav",
+  "bytes": 1205644,
+  "transcript_user_turns": 1,
+  "transcript_assistant_turns": 3,
+  "sample_rate": 16000,
+  "channels": 2,
+  "frames": 301400,
+  "range_status": 206,
+  "range_bytes": 128,
+  "result": "PASS"
+}

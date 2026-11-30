@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "entrypoint": "main.py",
+  "transport": "SmallWebRTC",
+  "microphone": "synthetic WAV",
+  "recording_notice": "PASS",
+  "synthetic_speech_transcribed": "PASS",
+  "disconnect": "PASS"
+}

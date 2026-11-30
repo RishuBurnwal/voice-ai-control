@@ -1,0 +1,11 @@
+Building the dashboard...
+Preparing native local LiveKit...
+Windows application-control policy blocked local LiveKit (WinError 4551). Continuing with SmallWebRTC browser calls; LiveKit/PSTN is unavailable. Configure a trusted external LIVEKIT_URL for room/SIP calling. No security policy was changed.
+
+Dashboard: http://localhost:3000
+Phone: http://localhost:3000/phone
+API phone: http://127.0.0.1:8000/phone
+API docs: http://localhost:8000/docs
+Running locally. Keep this terminal open; Ctrl+C stops services and preserves data.
+AI Persona controls new calls; Phone test needs a configured primary model and Deepgram key.
+Shutdown requested; stopping owned services.

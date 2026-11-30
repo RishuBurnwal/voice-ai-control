@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "session_transcript": "visible",
+  "audio_player": "decoded",
+  "download_extension": "wav",
+  "auth": "local admin bootstrap"
+}

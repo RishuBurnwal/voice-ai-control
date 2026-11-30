@@ -1,0 +1,2 @@
+{'enabled': False, 'running': False, 'interval_seconds': 60, 'last_run_at': '2026-10-17T22:40:13.347345+00:00', 'last_result': 'ok', 'last_synced': 2, 'run_count': 1}
+Provider deliberately substituted; real scheduler tick and count path executed.

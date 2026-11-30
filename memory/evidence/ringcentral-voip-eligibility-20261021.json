@@ -1,0 +1,32 @@
+{
+  "auth_http_status": 200,
+  "granted_scopes": [
+    "CallControl",
+    "RingSense",
+    "VoipCalling",
+    "ReadContacts",
+    "ReadAccounts",
+    "TeamMessaging",
+    "SubscriptionWebhook",
+    "EditPresence",
+    "ReadMessages",
+    "Faxes",
+    "ReadPresence",
+    "ReadCallRecording",
+    "A2PSMS",
+    "Analytics",
+    "WebSocket",
+    "SubscriptionWebSocket",
+    "Contacts",
+    "EditExtensions",
+    "RoleManagement",
+    "Video",
+    "RingOut",
+    "ReadAuditTrail",
+    "SMS",
+    "InternalMessages",
+    "ReadCallLog",
+    "EditMessages"
+  ],
+  "voip_calling_granted": true
+}

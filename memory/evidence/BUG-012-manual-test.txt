@@ -1,0 +1,2 @@
+{'implemented': True, 'configured': True, 'missing': [], 'state': 'CONFIGURED-UNVERIFIED'}
+PASS selected profile recognized without legacy key/model; no service health claimed

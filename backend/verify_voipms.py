@@ -73,10 +73,16 @@ def main() -> int:
     try:
         dids = client.dids()
         note(f"DIDs           {len(dids)}")
-        ours = [item for item in dids if str(item.get("did") or "").strip() in {
-            settings.voipms_did.strip(), settings.voipms_did.strip().lstrip("+")
-        }]
+
+        def digits(value: str) -> str:
+            return "".join(ch for ch in str(value or "") if ch.isdigit())[-10:]
+
+        wanted = digits(settings.voipms_did)
+        ours = [item for item in dids if digits(item.get("did")) == wanted] if wanted else []
         note(f"DID MATCH      {'yes' if ours else 'not found in this account'}")
+        if ours:
+            routing = str(ours[0].get("routing") or "")
+            note(f"DID ROUTING    {routing or '(none)'}")
     except VoipMsError as error:
         failures += 1
         note(f"DIDs           FAILED: {error}")

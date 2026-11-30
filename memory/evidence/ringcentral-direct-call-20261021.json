@@ -1,0 +1,29 @@
+{
+  "result": "CONNECTED_MEDIA_CHECK_PENDING",
+  "target_last_four": "8036",
+  "transport": "RingCentral WSS to local SmallWebRTC",
+  "physical_microphone_used": false,
+  "registration": "PASS",
+  "call_state": "answered",
+  "ai_connected": true,
+  "media": {
+    "carrier": [],
+    "ai": [
+      {
+        "type": "inbound-rtp",
+        "bytes": 114230,
+        "packets": 719
+      },
+      {
+        "type": "outbound-rtp",
+        "bytes": 42108,
+        "packets": 719
+      }
+    ]
+  },
+  "events": [
+    "ringing",
+    "answered",
+    "disposed"
+  ]
+}

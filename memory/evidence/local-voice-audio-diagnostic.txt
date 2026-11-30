@@ -1,0 +1,2 @@
+{"output_frames": {}, "last_log_locations": ["DEBUG:frame_processor:678", "DEBUG:frame_processor:678", "DEBUG:frame_processor:678", "DEBUG:frame_processor:678", "DEBUG:frame_processor:678", "DEBUG:runner:233", "DEBUG:runner:277", "DEBUG:runner:463", "DEBUG:stt:630", "DEBUG:vad_analyzer:157", "DEBUG:tts:253", "DEBUG:tts:276", "DEBUG:stt:677", "DEBUG:worker:1195", "ERROR:worker:1201", "DEBUG:stt:640", "DEBUG:tts:291", "DEBUG:worker:878", "DEBUG:worker:882", "DEBUG:runner:320"]}
+Voice audio verification FAILED (TimeoutError); provider details withheld

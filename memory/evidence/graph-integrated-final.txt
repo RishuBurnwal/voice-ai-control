@@ -1,0 +1,12 @@
+[graphify extract] --force --code-only: full AST re-scan, existing semantic layer preserved (no semantic pass this run)
+[graphify extract] --force: full re-scan, semantic cache reads skipped
+[graphify extract] scanning C:\Users\rishu\Desktop\Voice AI Control
+[graphify extract] --code-only: skipping 161 non-code file(s) (93 docs, 2 papers, 66 images) — no LLM extraction
+[graphify extract] found 162 code, 0 docs, 0 papers, 0 images
+[graphify extract] 11 file(s) not classified (no supported extension or shebang), skipped: .dockerignore, .env.example, .gitignore, Dockerfile, bunfig.toml, project-id (+5 more)
+[graphify extract] AST extraction on 162 code files...
+  AST extraction: 100/113 uncached files (88%) [8 workers]
+  AST extraction: 113/113 uncached files (100%) [8 workers]
+[graphify extract] wrote C:\Users\rishu\Desktop\Voice AI Control\graphify-out\graph.json — 1635 nodes, 3921 edges (no clustering)
+
+exit=0

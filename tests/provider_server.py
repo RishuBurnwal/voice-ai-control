@@ -50,6 +50,10 @@ def build_app(env_file: Path) -> FastAPI:
         return {"token": ADMIN_TOKEN, "source": "env"}
 
     # Synthetic vendor endpoints exercise wire protocols without real accounts or inference.
+    @app.get("/v1/models")
+    def models():
+        return {"object": "list", "data": [{"id": "synthetic-model"}, {"id": "synthetic-model-mini"}]}
+
     @app.post("/v1/chat/completions")
     def chat():
         return {"choices": [{"message": {"content": "Connection verified."}}]}

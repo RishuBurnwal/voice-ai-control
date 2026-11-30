@@ -1,0 +1,20 @@
+{
+  "access": "PASS",
+  "records_count": 1,
+  "target_records": [
+    {
+      "result": "Not Allowed",
+      "action": "VoIP Call",
+      "direction": "Outbound",
+      "duration": 0,
+      "start_time": "2026-10-21T14:43:46.165Z",
+      "leg_results": [
+        {
+          "result": "Not Allowed",
+          "action": "VoIP Call",
+          "duration": 0
+        }
+      ]
+    }
+  ]
+}

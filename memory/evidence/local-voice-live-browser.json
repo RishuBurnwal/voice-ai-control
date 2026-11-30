@@ -1,0 +1,15 @@
+{
+  "transport": "SmallWebRTC",
+  "microphone": "SYNTHETIC_WAV",
+  "result": "PASS",
+  "synthetic_input_transcribed": true,
+  "audio": [
+    {
+      "connection": "connected",
+      "bytesReceived": 123651,
+      "packetsReceived": 987
+    }
+  ],
+  "disconnect": "PASS",
+  "owned_server_stopped_and_port_closed": true
+}

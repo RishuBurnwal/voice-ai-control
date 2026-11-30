@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "entrypoint": "main.py",
+  "api": "http://127.0.0.1:8014",
+  "dashboard": "http://127.0.0.1:3014",
+  "persona": {
+    "prompt_mode": "single_prompt",
+    "document_upload": "PASS",
+    "unsaved_prompt_preserved": "PASS",
+    "memory": "PASS",
+    "reload": "PASS"
+  },
+  "phone": {
+    "transport": "SmallWebRTC",
+    "company_document_answer": "PASS",
+    "memory_answer": "PASS",
+    "microphone": "synthetic WAV",
+    "persona": "Nova / Acme Aero",
+    "disconnect": "PASS"
+  }
+}

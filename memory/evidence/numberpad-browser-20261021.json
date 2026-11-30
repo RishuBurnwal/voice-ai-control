@@ -1,0 +1,13 @@
+{
+  "result": "FAIL",
+  "checks": [
+    "real international restriction locks US +1",
+    "keyboard as-you-type US format",
+    "keyboard backspace deletes digit",
+    "number-pad format",
+    "pad backspace"
+  ],
+  "outbound_calls": 0,
+  "error_class": "Error",
+  "error_summary": "expect(locator).toHaveValue(expected) failed\n\nLocator:  getByLabel('Phone number')\nExpected: \"+1 (415) 550-123\"\nReceived: \"+1 (415) 555-01\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveValue\" getByLabel('Phone number') with timeout 5000ms\n  - waiting for getByLabel('Phone number')\n    14 × locator resolved to <input type=\"tel\" inputmode=\"tel\" autocomplete=\"tel\" id=\"outbound-number\" value=\"+1 (415) 555-01\" placeholder=\"+1 (415) 555-0123\" class=\"flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:te"
+}

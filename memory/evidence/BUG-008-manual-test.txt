@@ -1,0 +1,1 @@
+QualityGateResult(approved=False, violations=('19_start_stop_treatment',), corrected_response="I don't have verified information about that. I can take a message or connect you with the appropriate team.", source='rule_based')

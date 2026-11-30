@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "checks": [
+    "sidebar route and live country restrictions",
+    "invalid number rejected",
+    "disabled India destination rejected before dialing",
+    "real RingCentral WSS registration and microphone access",
+    "disconnect unregisters phone",
+    "mobile width",
+    "navigation unregisters phone",
+    "no AI/voice-worker requests"
+  ],
+  "ai_requests": 0,
+  "call_attempts": 0
+}

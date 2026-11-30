@@ -322,12 +322,22 @@ function ManualCallPage() {
     if (phone.current && enabled) return phone.current;
     const run = ++generation.current;
     setPhase("Requesting microphone and registering…");
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(() => {
+      throw new Error(
+        "Microphone access is blocked. Allow the mic for this page, then press Connect again.",
+      );
+    });
     stream.getTracks().forEach((track) => track.stop());
-    const registration = await registerManualPhone();
+    const registration = await registerManualPhone().catch(() => {
+      throw new Error(
+        "Could not read the SIP credentials from the bot. Check that python main.py is running and the admin token is set.",
+      );
+    });
     if (run !== generation.current) throw new Error("Cancelled");
     void status.refetch();
-    const current = await Softphone.start(registration.sip_info, {
+    let current: Awaited<ReturnType<typeof Softphone.start>>;
+    try {
+      current = await Softphone.start(registration.sip_info, {
       onInbound: () => {
         hungUp.current = false;
         setCalling(true);
@@ -382,6 +392,11 @@ function ManualCallPage() {
         if (!hungUp.current) void endCall();
       },
     });
+    } catch {
+      throw new Error(
+        `SIP registration failed. The browser could not open ${registration.sip_info.websocket} — check that this network allows it and that the subaccount has a password.`,
+      );
+    }
     if (run !== generation.current) {
       await current.stop().catch(() => {});
       throw new Error("Cancelled");
@@ -399,9 +414,11 @@ function ManualCallPage() {
     setError("");
     try {
       await enablePhone();
-    } catch {
+    } catch (error) {
       setError(
-        "Could not enable the line. Allow microphone access and check the VoIP.ms SIP subaccount.",
+        error instanceof Error && error.message && error.message !== "Cancelled"
+          ? error.message
+          : "Could not enable the line. Allow microphone access and check the VoIP.ms SIP subaccount.",
       );
       setPhase("Not connected");
     } finally {

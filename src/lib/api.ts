@@ -965,10 +965,18 @@ export function speakerLabel(speaker: string): string {
   }
 }
 
+export type ModelProvider =
+  | "openai"
+  | "anthropic"
+  | "google"
+  | "nvidia"
+  | "groq"
+  | "perplexity"
+  | "custom";
 export type ModelProtocol = "openai_chat_completions" | "anthropic_messages" | "openai_responses";
 export type ModelProfileDraft = {
   name: string;
-  provider: "openai" | "anthropic" | "google" | "nvidia" | "custom";
+  provider: ModelProvider;
   protocol: ModelProtocol;
   base_url: string;
   model_id: string;
@@ -1030,4 +1038,24 @@ export async function testModelProfile(id: string): Promise<{ ok: boolean; reply
     `/api/llm/profiles/${encodeURIComponent(id)}/test`,
     { method: "POST" },
   );
+}
+
+export type ProviderModels = {
+  models: string[];
+  source: "live" | "suggested";
+  note?: string;
+};
+
+export async function fetchProviderModels(input: {
+  provider: ModelProvider;
+  base_url: string;
+  protocol: ModelProtocol;
+  api_key?: string;
+  profile_id?: string;
+}): Promise<ProviderModels> {
+  if (isDemoMode()) throw new ApiError("Turn off demo data to list provider models.");
+  return request<ProviderModels>("/api/llm/models", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
 }
