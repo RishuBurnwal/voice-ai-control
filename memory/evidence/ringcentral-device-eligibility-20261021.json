@@ -1,0 +1,8 @@
+{
+  "http_access": "PASS",
+  "device_count": 1,
+  "other_phone_count": 0,
+  "types": [
+    "WebRTC"
+  ]
+}

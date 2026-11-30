@@ -164,6 +164,12 @@ def start_stack(api_port: int, dashboard_port: int, voice_port: int, smoke_test:
                 [sys.executable, "-X", "utf8", "-u", "-m", "backend.voice.local", "--port", str(voice_port)],
             ),
         ]
+        if environment.get("VOIPMS_SIP_USERNAME") and environment.get("VOIPMS_SIP_PASSWORD"):
+            # The carrier delivers calls to whoever last registered, so this process has to
+            # stay up for inbound calls to reach the agent at all.
+            commands.append(
+                ("sip", [sys.executable, "-X", "utf8", "-u", "-m", "backend.voice.sip_bridge"]),
+            )
         for name, command in commands:
             log = stack.enter_context((logs / f"{name}.log").open("a", encoding="utf-8"))
             service_env = (

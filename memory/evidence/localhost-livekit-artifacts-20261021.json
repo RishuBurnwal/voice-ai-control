@@ -1,0 +1,14 @@
+{
+  "transport": "livekit",
+  "status": "ended",
+  "sample_rate": 16000,
+  "channels": 2,
+  "frames": 301400,
+  "caller_audio_non_silent": true,
+  "ai_audio_non_silent": true,
+  "user_turns": 1,
+  "assistant_turns": 3,
+  "recording_bytes": 1205644,
+  "transcript_file_exists": true,
+  "result": "PASS"
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -12,15 +13,18 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError, f
 import requests
 
 from backend.business_api import require_admin
+
 from backend.provider_settings import ENV_LOCK, update_env
 
 Protocol = Literal["openai_chat_completions", "anthropic_messages", "openai_responses"]
 PRESETS = [
-    {"provider": "openai", "name": "OpenAI", "base_url": "https://api.openai.com/v1", "protocol": "openai_responses"},
-    {"provider": "anthropic", "name": "Claude", "base_url": "https://api.anthropic.com/v1", "protocol": "anthropic_messages"},
+    {"provider": "openai", "name": "ChatGPT (OpenAI)", "base_url": "https://api.openai.com/v1", "protocol": "openai_responses"},
+    {"provider": "groq", "name": "Groq", "base_url": "https://api.groq.com/openai/v1", "protocol": "openai_chat_completions"},
+    {"provider": "anthropic", "name": "Claude (Anthropic)", "base_url": "https://api.anthropic.com/v1", "protocol": "anthropic_messages"},
+    {"provider": "perplexity", "name": "Perplexity", "base_url": "https://api.perplexity.ai", "protocol": "openai_chat_completions"},
     {"provider": "google", "name": "Gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "protocol": "openai_chat_completions"},
     {"provider": "nvidia", "name": "NVIDIA", "base_url": "https://integrate.api.nvidia.com/v1", "protocol": "openai_chat_completions"},
-    {"provider": "custom", "name": "Custom AI", "base_url": "", "protocol": "openai_chat_completions"},
+    {"provider": "custom", "name": "Other", "base_url": "", "protocol": "openai_chat_completions"},
 ]
 
 
@@ -28,7 +32,7 @@ class ModelProfile(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True, str_strip_whitespace=True)
     id: str = Field(default_factory=lambda: uuid4().hex, pattern=r"^[a-f0-9]{32}$")
     name: str = Field(min_length=1, max_length=80)
-    provider: Literal["openai", "anthropic", "google", "nvidia", "custom"] = "custom"
+    provider: Literal["openai", "anthropic", "google", "nvidia", "groq", "perplexity", "custom"] = "custom"
     protocol: Protocol
     base_url: str = Field(min_length=1, max_length=2048)
     model_id: str = Field(min_length=1, max_length=200)
@@ -141,6 +145,62 @@ class ModelRegistry:
 
 class ModelRequestError(RuntimeError):
     """An authored error safe to return; provider bodies and request keys are excluded."""
+
+
+MODEL_LIST_TIMEOUT_SECONDS = 15
+
+# Providers that publish models but do not expose a listing endpoint.
+SUGGESTED_MODELS = {
+    "api.perplexity.ai": [
+        "sonar",
+        "sonar-pro",
+        "sonar-reasoning",
+        "sonar-reasoning-pro",
+        "sonar-deep-research",
+    ],
+}
+
+
+def list_models(base_url: str, api_key: str, protocol: str = "openai_chat_completions") -> list[str]:
+    """Ask the provider which models this key can use, so the dashboard can offer a real list."""
+    parsed = urlsplit(base_url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        raise ModelRequestError("Model API base URL must be an http(s) address")
+    headers = {"Accept": "application/json"}
+    if protocol == "anthropic_messages":
+        headers.update({"anthropic-version": "2023-06-01", "x-api-key": api_key})
+    elif api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    try:
+        response = requests.get(
+            base_url.rstrip("/") + "/models",
+            headers=headers,
+            timeout=(3, MODEL_LIST_TIMEOUT_SECONDS),
+            allow_redirects=False,
+        )
+    except requests.RequestException as error:
+        raise ModelRequestError(f"Could not reach the provider ({type(error).__name__})") from None
+    if response.status_code != 200:
+        raise ModelRequestError(
+            f"Provider returned HTTP {response.status_code} while listing models; check the key and base URL"
+        )
+    try:
+        payload = response.json()
+    except ValueError:
+        raise ModelRequestError("Provider did not return a JSON model list") from None
+    items = payload.get("data") if isinstance(payload, dict) else payload
+    if items is None and isinstance(payload, dict):
+        items = payload.get("models")
+    ids: list[str] = []
+    for item in items or []:
+        value = item.get("id") or item.get("name") if isinstance(item, dict) else item
+        if not isinstance(value, str) or not value.strip():
+            continue
+        # Gemini lists "models/gemini-2.5-flash" but its API takes the bare id.
+        ids.append(value.strip().removeprefix("models/"))
+    if not ids:
+        raise ModelRequestError("Provider returned no models for this key")
+    return sorted(set(ids))
 
 
 def complete(profile: ModelProfile, messages: list[dict], *, timeout: int = 30) -> str:
@@ -273,6 +333,35 @@ def create_model_router(settings, env_file: Path) -> APIRouter:
             text = complete(registry.get(profile_id), [{"role": "user", "content": "Reply briefly: connection verified."}], timeout=10)
             return {"ok": True, "profile_id": profile_id, "reply": text[:1000]}
         except ModelRequestError as error:
+            raise HTTPException(502, str(error)) from None
+
+    @router.post("/models")
+    async def models(request: Request):
+        """List the provider's live models so a real model can be picked before saving."""
+        require_admin(request, settings)
+        payload = await body_object(request)
+        if set(payload) - {"provider", "base_url", "api_key", "protocol", "profile_id"}:
+            raise HTTPException(400, "Provide base_url plus api_key or profile_id")
+        base_url = payload.get("base_url")
+        if not isinstance(base_url, str) or not base_url.strip():
+            raise HTTPException(400, "Provide the model API base URL")
+        api_key = payload.get("api_key") if isinstance(payload.get("api_key"), str) else ""
+        if not api_key and payload.get("profile_id"):
+            # Reuse the stored key so an operator never has to paste it twice.
+            try:
+                api_key = registry.get(str(payload["profile_id"])).api_key.get_secret_value()
+            except Exception:  # noqa: BLE001 - a missing profile just means "no key"
+                api_key = ""
+        protocol = str(payload.get("protocol") or "openai_chat_completions")
+        try:
+            # Blocking HTTP must leave the event loop, or a slow provider stalls every other request.
+            listed = await asyncio.to_thread(list_models, base_url.strip(), api_key, protocol)
+            return {"models": listed, "source": "live"}
+        except ModelRequestError as error:
+            # Perplexity answers 404 for /models, so fall back to its published model names.
+            suggested = SUGGESTED_MODELS.get(urlsplit(base_url.strip()).netloc.lower())
+            if suggested:
+                return {"models": suggested, "source": "suggested", "note": str(error)}
             raise HTTPException(502, str(error)) from None
 
     @router.post("/complete")

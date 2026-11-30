@@ -1,0 +1,9 @@
+{
+  "app_id_configured": true,
+  "app_secret_configured": true,
+  "server_url": "https://platform.ringcentral.com",
+  "jwt_configured": false,
+  "phone_configured": false,
+  "live_account_login": "NOT_VERIFIED",
+  "reason": "personal JWT not present in provided app export"
+}

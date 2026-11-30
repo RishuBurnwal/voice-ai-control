@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-21",
+  "status_http": 200,
+  "livekit": {
+    "configured": true,
+    "mode": "local",
+    "room_service": "healthy",
+    "active_rooms": 1,
+    "outbound_trunk_configured": false,
+    "pstn_verified": false
+  },
+  "tools_on_path": {
+    "docker": false,
+    "wsl": false,
+    "redis-server": false,
+    "go": false
+  },
+  "external_sip_trunk_configured": false,
+  "recording_enabled": true
+}

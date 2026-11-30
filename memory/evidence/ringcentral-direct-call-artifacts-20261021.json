@@ -1,0 +1,19 @@
+{
+  "call_id": "voice-f43fcfc73fe54cb9973fc1ebafce5f22",
+  "status": "ended",
+  "transport": "webrtc",
+  "duration_seconds": 16.16,
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "This call is recorded and transcribed. Thank you for calling Mythica Cloud Services. I'm Avatar, the practice's virtual receptionist. How may I help you today?",
+      "timestamp": "2026-10-21T14:43:49.863575+00:00"
+    }
+  ],
+  "audio": {
+    "frames": 210844,
+    "caller_non_silent": true,
+    "ai_non_silent": true,
+    "bytes": 843420
+  }
+}

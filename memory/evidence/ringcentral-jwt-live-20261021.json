@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-21",
+  "jwt_present": true,
+  "phone_number_configured": false,
+  "before": "HTTP404 versioned OAuth path, then missing-refresh rejection",
+  "jwt_exchange": "PASS",
+  "refresh_token_present": false,
+  "extension": {
+    "status": "PASS",
+    "account_status": "Enabled"
+  },
+  "phone_numbers": {
+    "status": "PASS",
+    "count": 2,
+    "explicit_voice_feature_count": 0,
+    "note": "Both numbers have type VoiceFax and status Normal; empty features arrays do not establish voice unavailability. See independent recheck."
+  },
+  "call_log": {
+    "status": "PASS",
+    "count": 0,
+    "with_recording": 0
+  }
+}

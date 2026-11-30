@@ -77,6 +77,16 @@ export const test = base.extend<{ contract: Contract; audit: Audit }>({
         if (url.pathname === "/api/llm/profiles")
           return fulfill({ items: [], primary_id: "", fallback_id: "", presets: [] });
         if (url.pathname === "/api/providers") return fulfill(providers);
+        if (url.pathname === "/api/manual-phone/status")
+          return fulfill({
+            from_number: "+12025550100",
+            inbound_number: "+12025550100",
+            registration: "registered",
+            voip_calling: true,
+            international_calling: false,
+            international_reason: null,
+            domestic_prefix: null,
+          });
         if (url.pathname === "/api/settings/provider") {
           if (request.method() === "POST") {
             const body = request.postDataJSON();

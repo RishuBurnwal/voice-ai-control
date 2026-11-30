@@ -1,0 +1,54 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    },
+    {
+      "path": "/calls",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    },
+    {
+      "path": "/appointments",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    },
+    {
+      "path": "/agent",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    },
+    {
+      "path": "/phone",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    },
+    {
+      "path": "/sessions",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    },
+    {
+      "path": "/setup",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    },
+    {
+      "path": "/settings",
+      "status": 200,
+      "body_present": true,
+      "error_boundary": false
+    }
+  ],
+  "page_errors": [],
+  "result": "PASS"
+}

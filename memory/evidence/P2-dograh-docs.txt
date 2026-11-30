@@ -1,0 +1,11 @@
+﻿2026-10-18 Dograh documentation spike:
+GET https://docs.dograh.com/llms.txt succeeded via web tool.
+Index lists deployment/docker.md and remote-server deployment; no Windows/SQLite native guide.
+Requested installation/local-setup URL failed; repository main/docker-compose.yml returned 404.
+These failures do not establish native incompatibility. Decision is provisional Mode C to avoid
+introducing Docker/Postgres/Redis requirements before native foundation. No Dograh runtime tested.
+
+Follow-up: official https://docs.dograh.com/deployment/docker.md fetched successfully into
+.runtime/reference-docs/dograh-install.txt. Its Building from source section still uses Docker.
+This establishes a documented-route mismatch, not proof no native route could ever exist.
+Architecture uses provisional Mode C; no Dograh runtime installed or tested.

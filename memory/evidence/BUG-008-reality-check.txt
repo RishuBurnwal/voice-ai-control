@@ -1,0 +1,2 @@
+Synthetic model output: You should take 500mg of amoxicillin twice daily.
+Current gate: QualityGateResult(approved=True, violations=(), corrected_response='You should take 500mg of amoxicillin twice daily.', source='rule_based')

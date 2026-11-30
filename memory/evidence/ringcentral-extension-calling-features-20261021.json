@@ -1,0 +1,38 @@
+{
+  "extension_status": "Enabled",
+  "relevant_features": [
+    {
+      "featureName": "InternationalCalling",
+      "enabled": false,
+      "reason": "AccountLimitation"
+    },
+    {
+      "featureName": "VoipCalling",
+      "enabled": true
+    },
+    {
+      "featureName": "EmergencyCalling",
+      "enabled": false,
+      "reason": "AccountLimitation"
+    },
+    {
+      "featureName": "AutomaticOutboundCallRecording",
+      "enabled": false,
+      "reason": "AccountLimitation"
+    },
+    {
+      "featureName": "InternationalSMS",
+      "enabled": false,
+      "reason": "AccountLimitation"
+    },
+    {
+      "featureName": "VoipCallingOnMobile",
+      "enabled": true
+    },
+    {
+      "featureName": "MobileVoipEmergencyCalling",
+      "enabled": false,
+      "reason": "AccountLimitation"
+    }
+  ]
+}

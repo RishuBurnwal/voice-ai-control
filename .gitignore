@@ -1,52 +1,91 @@
-# Secrets and local state — never commit these
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
+.env
+.env.*
+.env-*.tmp
+tmp/
+!.env.example
+.venv/
+.local-test/
+.runtime/
+test-results/
+playwright-report/
+qa-artifacts/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+appointments.xlsx
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Auto-generated entries
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Environment files
 .env
 .env.*
 !.env.example
-*.pem
-*.key
-*.p12
-*.pfx
-credentials*.json
 
-# Runtime data
-data/
-logs/
-*.log
-.runtime/
-.local-test/
-tmp/
-qa-artifacts/
-
-# Python
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Node / build output
-node_modules/
-dist/
-dist-ssr/
-.output/
-.vinxi/
-.nitro/
-.tanstack/
-.cache/
-coverage/
-*.local
-
-# Test artifacts
-test-results/
-playwright-report/
-blob-report/
-
-# Editors and OS
+# IDE files
+.vscode/
 .idea/
-.vscode/*
-!.vscode/extensions.json
-.DS_Store
-Thumbs.db
 *.swp
 *.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Sensitive files (auto-detected)
+.env
+node_modules
+
+# Private RingCentral app credential export
+rc-credentials.json
+
+# Tool and generated artifacts
+.monkeycode/
+graphify-out/

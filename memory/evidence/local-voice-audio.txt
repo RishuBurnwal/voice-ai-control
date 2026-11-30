@@ -1,0 +1,1 @@
+{"result": "PASS", "stt": "real_deepgram_stream", "tts": "real_deepgram_stream", "llm": "SYNTHETIC_LOOPBACK_EMULATOR", "browser_transport": "UNVERIFIED", "pstn": "UNVERIFIED", "model_requests": 2, "audio": "memory\\evidence\\local-voice-synthetic-reply.wav", "reply_audio_bytes": 113282, "speech_end_to_first_audio_seconds": 0.203}

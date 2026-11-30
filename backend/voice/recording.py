@@ -13,7 +13,14 @@ NOTICE = "This call is recorded and transcribed."
 
 
 class VoiceArchive:
-    def __init__(self, root: Path, *, transport: str):
+    def __init__(
+        self,
+        root: Path,
+        *,
+        transport: str,
+        from_number: str = "Internal AI",
+        to_number: str = "This browser",
+    ):
         self.root = root
         self.started = time.monotonic()
         self.closed = False
@@ -22,7 +29,7 @@ class VoiceArchive:
             "call_id": "voice-" + uuid4().hex,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "status": "active", "provider": "local_voice", "transport": transport,
-            "from_number": "Internal AI", "to_number": "This browser", "messages": [], "transcript": "",
+            "from_number": from_number, "to_number": to_number, "messages": [], "transcript": "",
             "recording_notice": NOTICE, "recording_format": "wav", "recording_channels": 2,
         }
         self.folder = session_dir(self.summary['created_at'], self.summary['call_id'], root)

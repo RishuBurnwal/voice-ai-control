@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "entrypoint": "main.py",
+  "transport": "localhost LiveKit",
+  "microphone": "synthetic WAV",
+  "active_status": "active",
+  "active_transcript_present": true,
+  "audio_bytes_before": 963644,
+  "persona_reply": "I am Avatar. I represent Mythica Cloud Services.",
+  "company_followed": true,
+  "audio_grew": true,
+  "archive": "data\\call-sessions\\2026-10-21\\voice-25b4bce85d66438a824560d35255680f",
+  "recording_notice": "PASS",
+  "synthetic_speech_transcribed": "PASS",
+  "disconnect": "PASS"
+}

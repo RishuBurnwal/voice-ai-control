@@ -1,0 +1,1 @@
+TurnClassification(primary_intent='unclassified', risk_level=<RiskLevel.ROUTINE: 'routine'>, emergency_indicators=(), requires_identity_verification=False, requires_clinical_escalation=False, requires_human_escalation=True, allowed_workflow='handoff', missing_information=('reason a human is needed', 'callback number'), confidence=0.3, source='rule_based', error=None)

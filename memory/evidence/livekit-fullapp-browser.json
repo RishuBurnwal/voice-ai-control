@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "transport": "LiveKit",
+  "server": "native Windows 1.13.10",
+  "microphone": "synthetic WAV",
+  "audio": [
+    {
+      "bytesReceived": 64026,
+      "packetsReceived": 342
+    }
+  ],
+  "company_document_answer": "PASS",
+  "memory_answer": "PASS",
+  "disconnect": "PASS"
+}

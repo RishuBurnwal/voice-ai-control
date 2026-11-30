@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "native_dialog_clicks": [
+    {
+      "protocol": "tcp",
+      "choice": "No",
+      "result": "PASS",
+      "owner_stopped": false,
+      "replacement_bound": false,
+      "unrelated_preserved": true
+    },
+    {
+      "protocol": "tcp",
+      "choice": "Yes",
+      "result": "PASS",
+      "owner_stopped": true,
+      "replacement_bound": true,
+      "unrelated_preserved": true
+    },
+    {
+      "protocol": "udp",
+      "choice": "Yes",
+      "result": "PASS",
+      "owner_stopped": true,
+      "replacement_bound": true,
+      "unrelated_preserved": true
+    }
+  ],
+  "scope": "owned synthetic listeners only; no real user port stopped"
+}

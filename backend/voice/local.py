@@ -130,7 +130,7 @@ def safe_reply(registry: ModelRegistry, messages: list[dict], *, generic: bool =
         return "I don't have verified information about that. Please contact the business directly."
     return result["text"]
 
-def build_worker(transport, registry: ModelRegistry, soul: dict, *, archive=None):
+def build_worker(transport, registry: ModelRegistry, soul: dict, *, archive=None, sample_in: int = 16000, sample_out: int = 24000):
     """Assemble the installed Pipecat pipeline; network connections start only on run."""
     from pipecat.audio.vad.silero import SileroVADAnalyzer
     from pipecat.audio.vad.vad_analyzer import VADParams
@@ -141,7 +141,6 @@ def build_worker(transport, registry: ModelRegistry, soul: dict, *, archive=None
         LLMFullResponseEndFrame,
         LLMTextFrame,
         StartFrame,
-        TTSSpeakFrame,
     )
     from pipecat.pipeline.pipeline import Pipeline
     from pipecat.pipeline.worker import PipelineParams, PipelineWorker
@@ -153,9 +152,58 @@ def build_worker(transport, registry: ModelRegistry, soul: dict, *, archive=None
     from pipecat.services.deepgram.stt import DeepgramSTTService
     from pipecat.services.deepgram.tts import DeepgramTTSService
 
+    runtime_note = (
+        "Runtime capabilities: no human transfer, message delivery, booking or scheduling tools are "
+        "connected. Never offer or claim to perform those actions; provide verified contact instructions instead."
+    )
+
     class ConfiguredModelProcessor(FrameProcessor):
+        """Runs the selected model for every turn, including the opening line.
+
+        The opening is produced by the model from the persona itself, so the first thing a caller
+        hears uses the same voice, rules and tone as every later turn.
+        """
+
+        def __init__(self, greeting: str, notice: str = ""):
+            super().__init__()
+            self._greeting = greeting
+            self._notice = notice
+            self._opened = False
+
+        async def _opening_reply(self, system_prompt: str) -> str:
+            directive = (
+                "The call has just connected and the caller has not spoken yet. Deliver your opening "
+                "line now, in your own voice, in one or two short spoken sentences. Never use brackets "
+                "or placeholders."
+            )
+            if self._notice:
+                directive = f'Begin with exactly: "{self._notice}" Then ' + directive
+            messages = [
+                {"role": "system", "content": system_prompt + "\n" + directive},
+                # Providers reject a system-only request, so the connection is framed as an event.
+                {"role": "user", "content": "(the call has just connected and the caller has not spoken yet)"},
+            ]
+            try:
+                return (await asyncio.to_thread(complete_selected, registry, messages))["text"].strip()
+            except Exception as error:
+                logging.getLogger(__name__).warning("Opening greeting model unavailable (%s)", type(error).__name__)
+                return f"{self._notice} {self._greeting}".strip()
+
         async def process_frame(self, frame, direction):
             await super().process_frame(frame, direction)
+            if (
+                direction == FrameDirection.DOWNSTREAM
+                and not self._opened
+                and isinstance(frame, (StartFrame, ClientConnectedFrame))
+            ):
+                self._opened = True
+                await self.push_frame(frame, direction)
+                await asyncio.sleep(0.8)
+                text = await self._opening_reply(build_system_prompt(soul, query="") + "\n" + runtime_note)
+                await self.push_frame(LLMFullResponseStartFrame())
+                await self.push_frame(LLMTextFrame(text))
+                await self.push_frame(LLMFullResponseEndFrame())
+                return
             if not isinstance(frame, LLMContextFrame) or direction != FrameDirection.DOWNSTREAM:
                 await self.push_frame(frame, direction)
                 return
@@ -163,49 +211,34 @@ def build_worker(transport, registry: ModelRegistry, soul: dict, *, archive=None
                 return
             messages = [{"role": message["role"], "content": message["content"]} for message in frame.context.get_messages()]
             recent_questions = " ".join(item["content"] for item in messages if item["role"] == "user")[-6000:]
-            messages[0] = {"role": "system", "content": build_system_prompt(soul, query=recent_questions) + "\nRuntime capabilities: no human transfer, message delivery, booking or scheduling tools are connected. Never offer or claim to perform those actions; provide verified contact instructions instead."}
+            messages[0] = {"role": "system", "content": build_system_prompt(soul, query=recent_questions) + "\n" + runtime_note}
             await self.push_frame(LLMFullResponseStartFrame())
             try:
                 text = await asyncio.to_thread(safe_reply, registry, messages, generic=soul.get("prompt_mode") == "single_prompt")
             except Exception as error:
                 logging.getLogger(__name__).warning("Voice model request unavailable (%s)", type(error).__name__)
-                text = "I cannot complete that request right now. Please try again later or contact the business directly."
+                text = str(soul.get("fallback_message") or "").strip() or (
+                    "I cannot complete that request right now. Please try again later or contact the business directly."
+                )
             await self.push_frame(LLMTextFrame(text))
             await self.push_frame(LLMFullResponseEndFrame())
 
-    class OpeningGreeting(FrameProcessor):
-        def __init__(self, text: str):
-            super().__init__()
-            self._text = text
-            self._sent = False
-
-        async def process_frame(self, frame, direction):
-            await super().process_frame(frame, direction)
-            await self.push_frame(frame, direction)
-            if (
-                not self._sent
-                and direction == FrameDirection.DOWNSTREAM
-                and isinstance(frame, (StartFrame, ClientConnectedFrame))
-            ):
-                self._sent = True
-                await asyncio.sleep(0.8)
-                await self.push_frame(TTSSpeakFrame(self._text), direction)
-
-    greeting = soul.get("greeting") or "Hello, this is the AI voice assistant."
+    greeting = str(soul.get("greeting") or "").strip()
+    notice = ""
     if archive:
         from backend.voice.recording import NOTICE
-        greeting = f"{NOTICE} {greeting}"
+        notice = NOTICE
     settings = registry.settings
     context = LLMContext([{"role": "system", "content": build_system_prompt(soul, query="")}])
     user, assistant = LLMContextAggregatorPair(context, user_params=LLMUserAggregatorParams(
         vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=settings.voice_vad_stop_seconds)),
         user_turn_strategies=UserTurnStrategies(stop=[SpeechTimeoutUserTurnStopStrategy(user_speech_timeout=0.8)]),
     ))
-    stt = DeepgramSTTService(api_key=settings.deepgram_api_key.get_secret_value(), sample_rate=16000,
+    stt = DeepgramSTTService(api_key=settings.deepgram_api_key.get_secret_value(), sample_rate=sample_in,
         settings=DeepgramSTTService.Settings(model=settings.stt_model, language=settings.stt_language))
     tts = DeepgramTTSService(
         api_key=settings.deepgram_api_key.get_secret_value(),
-        sample_rate=24000,
+        sample_rate=sample_out,
         settings=DeepgramTTSService.Settings(model=settings.tts_model, voice=settings.tts_model),
     )
     processors = [transport.input(), stt]
@@ -218,12 +251,12 @@ def build_worker(transport, registry: ModelRegistry, soul: dict, *, archive=None
         @audio_recorder.event_handler("on_audio_data")
         async def save_audio(_, audio, sample_rate, channels):
             await asyncio.to_thread(archive.append_audio, audio, sample_rate, channels)
-    processors.extend([user, ConfiguredModelProcessor(), OpeningGreeting(greeting), tts, transport.output()])
+    processors.extend([user, ConfiguredModelProcessor(greeting, notice), tts, transport.output()])
     if archive:
         processors.extend([transcript_tap(archive, 'assistant'), audio_recorder])
     processors.append(assistant)
     pipeline = Pipeline(processors)
-    worker = PipelineWorker(pipeline, idle_timeout_secs=60, params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=24000, enable_metrics=True))
+    worker = PipelineWorker(pipeline, idle_timeout_secs=60, params=PipelineParams(audio_in_sample_rate=sample_in, audio_out_sample_rate=sample_out, enable_metrics=True))
     worker.session_audio_recorder = audio_recorder
     return worker, context
 

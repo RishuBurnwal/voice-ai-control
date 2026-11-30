@@ -1,0 +1,2 @@
+PASS synthetic rejected medical reply replaced with truthful local-only non-answer:
+I don't have verified information about that. Please contact the business directly.

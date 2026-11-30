@@ -1,0 +1,24 @@
+{
+  "independent_jwt_exchange": "PASS",
+  "number_options": [
+    {
+      "last_four": "6907",
+      "type": "VoiceFax",
+      "usage": "MainCompanyNumber",
+      "features": [],
+      "status": "Normal"
+    },
+    {
+      "last_four": "2320",
+      "type": "VoiceFax",
+      "usage": "DirectNumber",
+      "features": [],
+      "status": "Normal"
+    }
+  ],
+  "local_health": {
+    "api": "not_reachable",
+    "dashboard": "not_reachable",
+    "voice": "not_reachable"
+  }
+}
